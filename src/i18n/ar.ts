@@ -12,4 +12,13 @@ export const ar: ChromeStrings = {
     en: 'EN',
     ar: 'AR',
   },
+  hero: {
+    greeting: 'اهلا',
+    namePrefix: 'انا',
+    name: 'آية حازم',
+    role: 'مهندسة برمجيات',
+    roleCompact: 'مهندسة برمجيات',
+  },
+  openMenu: 'فتح قائمة التنقل',
+  closeMenu: 'إغلاق قائمة التنقل',
 }

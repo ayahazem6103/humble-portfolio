@@ -59,6 +59,31 @@
 
   --font-sans: 'Nunito', system-ui, sans-serif;
   --font-arabic: 'Cairo', 'Nunito', system-ui, sans-serif;
+
+  --hero-gap: clamp(0.75rem, 3vw, 5rem);
+  --page-inline: clamp(0.75rem, 5vw, 8rem);
+  --page-block: clamp(0.5rem, 0.35rem + 1.2vw, 1.5rem);
+  --nav-block: clamp(0.375rem, 0.25rem + 0.6vw, 0.75rem);
+  --hero-block-start: clamp(0.125rem, 0.05rem + 0.4vw, 0.5rem);
+  /* Fit one line: size from container width so text shrinks instead of wrapping */
+  --hero-greeting: clamp(0.7rem, 100cqw / 6, 4.5rem);
+  --hero-name: clamp(0.55rem, 100cqw / 14, 2rem);
+  --hero-role: clamp(0.5rem, 100cqw / 13, 5rem);
+  --hero-portrait: min(100%, clamp(8rem, 42vw, 42rem));
+  --btn-min-h: clamp(1.6rem, 1.1rem + 2cqw, 2.75rem);
+  --btn-w: clamp(2.75rem, 18cqw + 0.5rem, 9rem);
+  --btn-px: clamp(0.4rem, 0.2rem + 2cqw, 1.25rem);
+  --btn-py: clamp(0.25rem, 0.15rem + 0.8cqw, 0.65rem);
+  --btn-text: clamp(0.625rem, 0.45rem + 1cqw, 0.875rem);
+  --btn-radius: clamp(0.25rem, 0.15rem + 0.5cqw, 0.5rem);
+  --sidebar-width: min(85vw, clamp(12rem, 70vw, 18rem));
+  --sidebar-inline: clamp(0.75rem, 4vw, 1.5rem);
+  --sidebar-block: clamp(0.75rem, 3vw, 1.5rem);
+  --sidebar-gap: clamp(1rem, 3.5vw, 2rem);
+  --sidebar-link-gap: clamp(0.5rem, 2vw, 1rem);
+  --sidebar-title: clamp(0.95rem, 0.75rem + 3cqw, 1.25rem);
+  --sidebar-link: clamp(0.85rem, 0.7rem + 2.5cqw, 1.125rem);
+  --nav-icon: clamp(1.15rem, 0.95rem + 1.5vw, 1.5rem);
 }
 
 @layer base {

@@ -1,8 +1,5 @@
-import { PageView } from '../../layout/PageView'
-import { useLocale } from '../../i18n/useLocale'
+import { ProfileHeader } from './ProfileHeader'
 
 export default function AboutPage() {
-  const { strings } = useLocale()
-
-  return <PageView title={strings.nav.about} />
+  return <ProfileHeader />
 }

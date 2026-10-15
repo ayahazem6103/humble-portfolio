@@ -105,7 +105,7 @@ export function Layout() {
   )
 
   return (
-    <div className="flex min-h-svh min-w-0 flex-col overflow-x-clip bg-jet-950 text-jet-50">
+    <div className="flex min-h-svh min-w-0 flex-col bg-jet-950 text-jet-50">
       <header className="relative z-40 min-w-0">
         <div className="flex w-full min-w-0 items-center justify-between gap-3 px-(--page-inline) py-(--nav-block)">
           <NavLink

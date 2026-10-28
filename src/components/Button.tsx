@@ -28,7 +28,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = [
-    'inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors duration-200',
+    'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-sm font-bold tracking-wide transition-colors duration-200',
     variantClasses[variant],
     className,
   ]

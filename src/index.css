@@ -1,12 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource/outfit/400.css';
-@import '@fontsource/outfit/500.css';
-@import '@fontsource/outfit/600.css';
-@import '@fontsource/outfit/700.css';
-@import '@fontsource/outfit/800.css';
-@import '@fontsource/dm-sans/400.css';
-@import '@fontsource/dm-sans/500.css';
-@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/500.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
 @import '@fontsource/cairo/400.css';
 @import '@fontsource/cairo/500.css';
 @import '@fontsource/cairo/600.css';
@@ -61,19 +58,19 @@
   --color-thistle-900: #19141f;
   --color-thistle-950: #110e16;
 
-  --font-display: 'Outfit', system-ui, sans-serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-arabic: 'Cairo', 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Nunito', system-ui, sans-serif;
 
-  --page-inline: clamp(1.25rem, 5vw, 6.5rem);
-  --section-block: clamp(3.5rem, 2rem + 5vw, 7rem);
-  --nav-block: clamp(1rem, 0.75rem + 1vw, 1.5rem);
-  --hero-gap: clamp(2rem, 4vw, 5rem);
+  --page-inline: clamp(1rem, 4.5vw, 6.5rem);
+  --section-block: clamp(2.75rem, 1.5rem + 5vw, 7rem);
+  --nav-block: clamp(0.75rem, 0.55rem + 1vw, 1.5rem);
+  --hero-gap: clamp(1.25rem, 3vw, 5rem);
   --max-content: 72rem;
-  /* Fit one line: size from container width so text expands to fill the column */
-  --hero-greeting: clamp(0.65rem, 100cqw / 7, 2.75rem);
-  --hero-name: clamp(0.7rem, 100cqw / 11, 2.75rem);
-  --hero-role: clamp(0.85rem, 100cqw / 8, 5.5rem);
+  /* Sized from the same @container width as the portrait so type width tracks image width */
+  --hero-greeting: clamp(1.1rem, 100cqw / 8, 2.75rem);
+  --hero-name: clamp(1rem, 100cqw / 12, 2.5rem);
+  --hero-role: clamp(0.95rem, 100cqw / 11.5, 4.25rem);
 }
 
 @layer base {
@@ -120,7 +117,7 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     line-height: 1.15;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--color-jet-50);
   }
 
@@ -135,6 +132,11 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  p {
+    text-align: justify;
+    text-justify: inter-word;
   }
 
   button {

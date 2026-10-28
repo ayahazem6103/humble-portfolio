@@ -28,11 +28,11 @@ export function Footer() {
   const { strings } = useLocale()
 
   return (
-    <footer className="border-t border-jet-900 px-(--page-inline) py-12 text-center">
-      <p className="font-display text-lg font-semibold">{strings.siteName}</p>
+    <footer className="border-t border-jet-900 px-(--page-inline) py-8 text-center md:py-12">
+      <p className="font-display text-base font-bold md:text-lg">{strings.siteName}</p>
       <p className="mt-2 text-sm text-lavender-400">{strings.footer.credit}</p>
 
-      <div className="mt-6 flex items-center justify-center gap-3">
+      <div className="mt-5 flex items-center justify-center gap-3 md:mt-6">
         <SocialLink href="mailto:" label="Email">
           <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
             <path d="M4 6h16v12H4z" />

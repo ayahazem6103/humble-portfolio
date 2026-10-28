@@ -27,12 +27,12 @@ export function Contact() {
       id="contacts"
       className="mx-auto w-full max-w-(--max-content) px-(--page-inline) py-(--section-block)"
     >
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start md:gap-16">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start md:gap-16">
         <div>
-          <h2 className="text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-tight">
+          <h2 className="text-[clamp(1.55rem,1.2rem+1.8vw,2.75rem)] leading-tight text-pretty">
             {contact.title}
           </h2>
-          <p className="mt-4 text-lavender-300">{contact.subtitle}</p>
+          <p className="mt-3 text-lavender-300 md:mt-4">{contact.subtitle}</p>
           <div className="mt-8 hidden md:block">
             <Button type="submit" form="contact-form" variant="filled">
               {contact.send}

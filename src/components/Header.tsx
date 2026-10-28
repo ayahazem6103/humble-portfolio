@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { NavLink, useLocation } from 'react-router'
 
 import { sectionIds, useLocale } from '../i18n/useLocale'
@@ -58,7 +59,12 @@ export function Header() {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState<(typeof sectionIds)[number]>('home')
+  const [mounted, setMounted] = useState(false)
   const menuId = useId()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     setMenuOpen(false)
@@ -90,7 +96,10 @@ export function Header() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
         const top = visible[0]
-        if (top?.target.id && sectionIds.includes(top.target.id as (typeof sectionIds)[number])) {
+        if (
+          top?.target.id &&
+          sectionIds.includes(top.target.id as (typeof sectionIds)[number])
+        ) {
           setActive(top.target.id as (typeof sectionIds)[number])
         }
       },
@@ -134,39 +143,9 @@ export function Header() {
     ))
   }
 
-  return (
-    <header className="sticky top-0 z-40 border-b border-jet-900/80 bg-jet-950/85 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-(--max-content) items-center justify-between gap-3 px-(--page-inline) py-(--nav-block)">
-        <a
-          href="#home"
-          className="font-display text-lg font-semibold tracking-tight text-jet-50"
-        >
-          {strings.siteName}
-        </a>
-
-        <div className="hidden items-center gap-6 md:flex">
-          <nav
-            aria-label="Primary"
-            className="flex items-center gap-5 text-sm font-medium"
-            dir={dir}
-          >
-            {renderNavLinks()}
-          </nav>
-          {renderLanguageToggle()}
-        </div>
-
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-jet-50 transition-colors hover:bg-jet-900 md:hidden"
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          aria-label={menuOpen ? strings.closeMenu : strings.openMenu}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <MenuIcon open={menuOpen} />
-        </button>
-      </div>
-
+  const mobileMenu =
+    mounted &&
+    createPortal(
       <div
         className={[
           'fixed inset-0 z-50 md:hidden',
@@ -191,20 +170,22 @@ export function Header() {
             'absolute inset-y-0 start-0 flex w-[min(18rem,85vw)] flex-col gap-8 overflow-y-auto border-e border-jet-900 bg-jet-950 px-6 py-6 shadow-xl transition-transform duration-300',
             menuOpen
               ? 'translate-x-0'
-              : 'ltr:-translate-x-full rtl:translate-x-full',
+              : dir === 'rtl'
+                ? 'translate-x-full'
+                : '-translate-x-full',
           ].join(' ')}
         >
           <div className="flex items-center justify-between gap-3">
             <a
               href="#home"
-              className="font-display text-lg font-semibold"
+              className="font-display text-lg font-bold text-jet-50"
               onClick={() => setMenuOpen(false)}
             >
               {strings.siteName}
             </a>
             <button
               type="button"
-              className="rounded-md p-2 hover:bg-jet-900"
+              className="rounded-md p-2 text-jet-50 hover:bg-jet-900"
               aria-label={strings.closeMenu}
               onClick={() => setMenuOpen(false)}
             >
@@ -216,12 +197,50 @@ export function Header() {
             aria-label="Primary"
             className="flex flex-col gap-4 text-base font-medium"
           >
-            {renderNavLinks()}
+            {renderNavLinks('block w-full py-2')}
           </nav>
 
-          {renderLanguageToggle()}
+          <div>{renderLanguageToggle()}</div>
         </aside>
-      </div>
-    </header>
+      </div>,
+      document.body,
+    )
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-jet-900/80 bg-jet-950/85 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-(--max-content) items-center justify-between gap-3 px-(--page-inline) py-(--nav-block)">
+          <a
+            href="#home"
+            className="font-display text-lg font-bold tracking-tight text-jet-50"
+          >
+            {strings.siteName}
+          </a>
+
+          <div className="hidden items-center gap-6 md:flex">
+            <nav
+              aria-label="Primary"
+              className="flex items-center gap-5 text-sm font-medium"
+              dir={dir}
+            >
+              {renderNavLinks()}
+            </nav>
+            {renderLanguageToggle()}
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-md p-2 text-jet-50 transition-colors hover:bg-jet-900 md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label={menuOpen ? strings.closeMenu : strings.openMenu}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <MenuIcon open={menuOpen} />
+          </button>
+        </div>
+      </header>
+      {mobileMenu}
+    </>
   )
 }

@@ -67,10 +67,10 @@
   --nav-block: clamp(0.75rem, 0.55rem + 1vw, 1.5rem);
   --hero-gap: clamp(1.25rem, 3vw, 5rem);
   --max-content: 72rem;
-  /* Sized from the same @container width as the portrait so type width tracks image width */
-  --hero-greeting: clamp(1.1rem, 100cqw / 8, 2.75rem);
-  --hero-name: clamp(1rem, 100cqw / 12, 2.5rem);
-  --hero-role: clamp(0.95rem, 100cqw / 11.5, 4.25rem);
+  /* One shared size for Hello / I'm … / role so they stay consistent */
+  --hero-greeting: clamp(1rem, 100cqw / 12, 2.5rem);
+  --hero-name: var(--hero-greeting);
+  --hero-role: var(--hero-greeting);
 }
 
 @layer base {

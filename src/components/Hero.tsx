@@ -13,9 +13,9 @@ export function Hero() {
     <section id="home" className="relative w-full overflow-hidden">
       <div className="mx-auto grid w-full max-w-(--max-content) grid-cols-1 justify-items-center px-(--page-inline) lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:justify-items-stretch">
         <div
-          className={`@container order-2 flex min-w-0 flex-col items-center pt-5 pb-4 text-center lg:order-1 lg:w-full lg:items-start lg:justify-center lg:py-3.5 lg:pe-4 lg:text-start xl:pe-6 ${stackWidth}`}
+          className={`@container order-1 flex min-w-0 flex-col items-center pt-5 pb-4 text-center lg:w-full lg:items-start lg:justify-center lg:py-3.5 lg:pe-4 lg:text-start xl:pe-6 ${stackWidth}`}
         >
-          <div className="animate-fade-up flex w-full min-w-0 flex-col items-center overflow-x-clip lg:items-start">
+          <div className="animate-fade-up flex w-full min-w-0 flex-col items-center lg:items-start">
             <p className="w-full whitespace-nowrap text-center font-display text-(length:--hero-greeting) font-extrabold tracking-tight text-jet-50 lg:text-start">
               {hero.greeting}
               <span className="text-thistle-400 lg:hidden" aria-hidden="true">
@@ -25,11 +25,11 @@ export function Hero() {
               <span className="hidden text-thistle-400 lg:inline">,</span>
             </p>
 
-            {/* I'm + line + name stay together; stack = underline, laptop = leading rule */}
-            <div className="mt-0 inline-flex max-w-full items-center justify-center gap-x-[0.35em] whitespace-nowrap font-display text-(length:--hero-name) font-bold text-jet-50 lg:mt-[0.4em] lg:justify-start lg:gap-x-[0.6em]">
+            {/* Line from page edge; “I'm Aya Hazem” starts after it */}
+            <div className="relative mt-0 inline-flex max-w-full items-center justify-center gap-x-[0.35em] whitespace-nowrap font-display text-(length:--hero-name) font-bold text-jet-50 lg:mt-[0.4em] lg:justify-start lg:gap-x-[0.6em]">
               <span
-                className="hidden h-[0.14em] w-[3em] shrink-0 bg-thistle-400 lg:block"
                 aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 end-full me-[0.6em] hidden h-[0.14em] w-[100vw] -translate-y-1/2 bg-thistle-400 lg:block"
               />
               <span>{hero.namePrefix}</span>
               <span className="relative inline-block">
@@ -59,16 +59,24 @@ export function Hero() {
         </div>
 
         <div
-          className={`relative order-1 flex min-h-0 min-w-0 items-end justify-center overflow-hidden lg:order-2 lg:w-full lg:justify-end ${stackWidth}`}
+          className={`relative order-2 w-full min-w-0 leading-none lg:flex lg:justify-end ${stackWidth}`}
         >
-          <img
-            src="/profile-pic.svg"
-            alt={strings.siteName}
-            className="block h-auto w-full max-w-full select-none object-contain object-bottom [aspect-ratio:1200/800]"
-            width={1200}
-            height={800}
-            decoding="async"
-          />
+          <picture className="block w-full leading-none">
+            <source
+              media="(max-width: 1023px)"
+              srcSet="/profile-pic_500x500.svg"
+              width={439}
+              height={360}
+            />
+            <img
+              src="/profile-pic.svg"
+              alt={strings.siteName}
+              className="block h-auto w-full max-w-full select-none object-contain lg:aspect-[1200/800]"
+              width={1200}
+              height={800}
+              decoding="async"
+            />
+          </picture>
         </div>
       </div>
 

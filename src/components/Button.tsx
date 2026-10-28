@@ -1,10 +1,12 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type ButtonVariant = 'filled' | 'outline'
+type ButtonVariant = 'filled' | 'outline' | 'ghost'
 
 type ButtonProps = {
   variant?: ButtonVariant
   children?: ReactNode
+  as?: 'button' | 'a'
+  href?: string
 } & ButtonHTMLAttributes<HTMLButtonElement>
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -12,6 +14,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-thistle-400 text-jet-950 hover:bg-thistle-300 border border-transparent',
   outline:
     'bg-transparent text-jet-50 border border-thistle-400 hover:border-thistle-300 hover:text-jet-50',
+  ghost:
+    'bg-transparent text-jet-50 border border-transparent hover:text-thistle-300',
 }
 
 export function Button({
@@ -19,20 +23,28 @@ export function Button({
   className = '',
   children,
   type = 'button',
+  as = 'button',
+  href,
   ...props
 }: ButtonProps) {
+  const classes = [
+    'inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors duration-200',
+    variantClasses[variant],
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  if (as === 'a' && href) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    )
+  }
+
   return (
-    <button
-      type={type}
-      className={[
-        'inline-flex h-(--btn-min-h) w-full min-w-0 max-w-(--btn-w) shrink items-center justify-center rounded-(--btn-radius) px-(--btn-px) py-(--btn-py) text-(length:--btn-text) font-semibold transition-colors',
-        variantClasses[variant],
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      {...props}
-    >
+    <button type={type} className={classes} {...props}>
       {children}
     </button>
   )

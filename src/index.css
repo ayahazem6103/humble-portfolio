@@ -1,8 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource/nunito/400.css';
-@import '@fontsource/nunito/500.css';
-@import '@fontsource/nunito/600.css';
-@import '@fontsource/nunito/700.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/outfit/800.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
 @import '@fontsource/cairo/400.css';
 @import '@fontsource/cairo/500.css';
 @import '@fontsource/cairo/600.css';
@@ -57,33 +61,19 @@
   --color-thistle-900: #19141f;
   --color-thistle-950: #110e16;
 
-  --font-sans: 'Nunito', system-ui, sans-serif;
-  --font-arabic: 'Cairo', 'Nunito', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'DM Sans', system-ui, sans-serif;
 
-  --hero-gap: clamp(0.75rem, 3vw, 5rem);
-  --page-inline: clamp(0.75rem, 5vw, 8rem);
-  --page-block: clamp(0.5rem, 0.35rem + 1.2vw, 1.5rem);
-  --nav-block: clamp(0.375rem, 0.25rem + 0.6vw, 0.75rem);
-  --hero-block-start: clamp(0.125rem, 0.05rem + 0.4vw, 0.5rem);
-  /* Fit one line: size from container width so text shrinks instead of wrapping */
-  --hero-greeting: clamp(0.7rem, 100cqw / 6, 4.5rem);
-  --hero-name: clamp(0.55rem, 100cqw / 14, 2rem);
-  --hero-role: clamp(0.5rem, 100cqw / 13, 5rem);
-  --hero-portrait: min(100%, clamp(8rem, 42vw, 42rem));
-  --btn-min-h: clamp(1.6rem, 1.1rem + 2cqw, 2.75rem);
-  --btn-w: clamp(2.75rem, 18cqw + 0.5rem, 9rem);
-  --btn-px: clamp(0.4rem, 0.2rem + 2cqw, 1.25rem);
-  --btn-py: clamp(0.25rem, 0.15rem + 0.8cqw, 0.65rem);
-  --btn-text: clamp(0.625rem, 0.45rem + 1cqw, 0.875rem);
-  --btn-radius: clamp(0.25rem, 0.15rem + 0.5cqw, 0.5rem);
-  --sidebar-width: min(85vw, clamp(12rem, 70vw, 18rem));
-  --sidebar-inline: clamp(0.75rem, 4vw, 1.5rem);
-  --sidebar-block: clamp(0.75rem, 3vw, 1.5rem);
-  --sidebar-gap: clamp(1rem, 3.5vw, 2rem);
-  --sidebar-link-gap: clamp(0.5rem, 2vw, 1rem);
-  --sidebar-title: clamp(0.95rem, 0.75rem + 3cqw, 1.25rem);
-  --sidebar-link: clamp(0.85rem, 0.7rem + 2.5cqw, 1.125rem);
-  --nav-icon: clamp(1.15rem, 0.95rem + 1.5vw, 1.5rem);
+  --page-inline: clamp(1.25rem, 5vw, 6.5rem);
+  --section-block: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --nav-block: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  --hero-gap: clamp(2rem, 4vw, 5rem);
+  --max-content: 72rem;
+  /* Fit one line: size from container width so text expands to fill the column */
+  --hero-greeting: clamp(0.65rem, 100cqw / 7, 2.75rem);
+  --hero-name: clamp(0.7rem, 100cqw / 11, 2.75rem);
+  --hero-role: clamp(0.85rem, 100cqw / 8, 5.5rem);
 }
 
 @layer base {
@@ -95,11 +85,11 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.125rem);
-    line-height: 1.6;
-    letter-spacing: 0;
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
     color: var(--color-jet-50);
     background-color: var(--color-jet-950);
+    scroll-behavior: smooth;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -113,6 +103,10 @@
   body {
     margin: 0;
     min-height: 100svh;
+    background:
+      radial-gradient(ellipse 80% 50% at 100% -10%, rgb(149 132 174 / 0.12), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 0% 30%, rgb(149 132 174 / 0.06), transparent 50%),
+      var(--color-jet-950);
   }
 
   #root {
@@ -122,21 +116,20 @@
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    letter-spacing: 0;
-    line-height: 1.25;
-    font-weight: 600;
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-weight: 700;
     color: var(--color-jet-50);
   }
 
-  h1 {
-    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
-  }
-
-  h2 {
-    font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.85rem);
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4 {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
   }
 
   a {
@@ -146,5 +139,75 @@
 
   button {
     font: inherit;
+  }
+
+  ::selection {
+    background: rgb(149 132 174 / 0.4);
+    color: white;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ring-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(149 132 174 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgb(149 132 174 / 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up 0.7s ease-out 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.7s ease-out 0.24s both;
+}
+
+.animate-ring {
+  animation: ring-breathe 3.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-ring,
+  .animate-float {
+    animation: none;
   }
 }

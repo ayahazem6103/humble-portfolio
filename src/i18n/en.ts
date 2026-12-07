@@ -5,7 +5,9 @@ export const en: ChromeStrings = {
   nav: {
     home: 'Home',
     about: 'About',
+    experience: 'Experience',
     projects: 'Projects',
+    education: 'Education',
     contacts: 'Contacts',
   },
   languageToggle: {
@@ -18,8 +20,8 @@ export const en: ChromeStrings = {
     greeting: 'Hello',
     namePrefix: "I'm",
     name: 'Aya Hazem',
-    role: 'Junior AI Engineer',
-    roleCompact: 'JUNIOR AI ENGINEER',
+    role: 'AI Engineer · LLM Systems and Backend',
+    roleCompact: 'AI ENGINEER',
     projectCta: 'Got a project?',
     resumeCta: 'My resume',
   },
@@ -30,36 +32,82 @@ export const en: ChromeStrings = {
     'TensorFlow',
     'HuggingFace',
     'FastAPI',
+    'Node.js',
+    'TypeScript',
+    'Redis',
+    'RabbitMQ',
     'Qdrant',
     'Docker',
   ],
   about: {
     title: 'About me',
-    body: "I'm a Junior AI Engineer building and deploying machine-learning, deep-learning, and generative-AI systems — from RAG chatbots and OCR pipelines to video moderation and LLM fine-tuning. I hold a Bachelor's in Computers and Control Systems from Mansoura University (Excellent), and I'm currently studying for my Master's degree in AI at Mansoura University.",
+    body: "AI and Software Engineer with 1+ year of professional experience building LLM-powered applications, agentic workflows, RAG systems, and production backend services. Experienced in conversational AI, API design, database architecture, multi-tenant systems, and third-party integrations. I work across Python, FastAPI, TypeScript, Node.js, and modern LLM frameworks to deliver end-to-end AI products.",
     services: [
       {
-        title: 'Generative AI & RAG',
+        title: 'Agentic Systems',
         description:
-          'Agentic retrieval systems, codebase assistants, and grounded chat experiences with vector stores.',
+          'Multi-tenant LangGraph agents for sales, support, e-commerce, and bookings — with 30+ tools, human handoffs, and multi-goal concurrency.',
         icon: 'rag',
       },
       {
-        title: 'Computer Vision & OCR',
+        title: 'RAG and Knowledge Bases',
         description:
-          'Document parsing, multimodal video analysis, and image classification with CNNs and ViTs.',
+          'Tenant-specific RAG pipelines, vector stores, document processing, OCR, and grounded conversational AI over business knowledge.',
         icon: 'vision',
       },
       {
-        title: 'APIs & Deployment',
+        title: 'Backend and Integrations',
         description:
-          'FastAPI services, Docker packaging, and shipping models to VPS and cloud app platforms.',
+          'REST APIs, Redis caching, RabbitMQ queues, SSE, and channel integrations across WhatsApp, Instagram, Messenger, Telegram, SMS, and email.',
         icon: 'deploy',
       },
     ],
     stats: [
-      { value: '120+', label: 'Hours of AI training' },
-      { value: '2nd', label: 'IEEE Victoris DS competition' },
-      { value: 'Final', label: 'Made in Egypt GP round' },
+      { value: '60+', label: 'B2B clients served' },
+      { value: '80K+', label: 'End-user conversations' },
+      { value: '1K+', label: 'Sales leads captured by AI agents' },
+    ],
+  },
+  experience: {
+    title: 'Experience',
+    items: [
+      {
+        company: 'Botbat',
+        companyDesc: 'B2B CaaS platform — omnichannel communications, AI-driven workflows, digital transformation',
+        role: 'AI Engineer',
+        period: 'April 2026 – Present',
+        type: 'Full-time · Remote',
+        bullets: [
+          'Build configurable, multi-tenant LangGraph agents for sales, support, e-commerce, and bookings — 30+ tools with human handoffs and multi-goal concurrency.',
+          'Integrate across WhatsApp, Instagram, Facebook Messenger, Telegram, SMS, email, and web chat; build REST APIs, Redis caching, RabbitMQ queues, and real-time SSE.',
+          'Serve 60+ organizations including 10 active, each with 5–10 independently configured chatbots and 20K messages per tenant.',
+          'Develop LLM-driven workflows for personalized customer journeys and campaigns using Apache Unomi CDP data.',
+        ],
+      },
+      {
+        company: 'Enterprise',
+        role: 'AI Engineer',
+        period: 'Sep 2025 – Present',
+        type: 'Part-time · Hybrid',
+        bullets: [
+          "Built Nafea's conversational sales backend — 20K+ conversations, 60K+ messages, and 1K+ captured leads across six real-estate projects.",
+          "Developed Amin's LangGraph interface to a real-estate financial system — natural-language search, calculations, and reports across 2K+ clients and 600+ contracts.",
+          'Built a full-stack WhatsApp console with Meta API integration: multi-tenant accounts, role-based access, bulk messaging, 30K+ messages in first 2–3 months.',
+          'Set up Docker deployments, GitHub Actions CI/CD pipelines, VPS hosting, and domain/web-server configuration.',
+        ],
+      },
+      {
+        company: 'Moltaqa',
+        role: 'AI Engineer',
+        period: 'Oct 2025 – March 2026',
+        type: 'Full-time · On-Site',
+        bullets: [
+          'Built a full-stack BRD generation tool with AI-powered document creation and section editing.',
+          'Developed social sales agents for product promotion and lead capture.',
+          'Built a research assistant backend: document processing, OCR, summarization, comparison, and exam generation/grading.',
+          'Contributed backend features to a personal assistant chatbot for goal tracking and personalized coaching.',
+        ],
+      },
     ],
   },
   projects: {
@@ -117,13 +165,67 @@ export const en: ChromeStrings = {
       },
     ],
   },
+  education: {
+    title: 'Education',
+    items: [
+      {
+        degree: "Master's in Artificial Intelligence",
+        institution: 'Faculty of Engineering, Mansoura University',
+        period: 'Sep 2026 – Present',
+      },
+      {
+        degree: 'Bachelor of Computers and Control Systems Engineering',
+        institution: 'Faculty of Engineering, Mansoura University',
+        period: 'Oct 2020 – July 2025',
+        grade: 'Excellent',
+      },
+    ],
+    awardsTitle: 'Awards',
+    awards: [
+      {
+        title: 'Made in Egypt GP Competition — Finalist',
+        date: 'Aug 2025',
+        description: 'Reached the final round in the software dev category among 20 teams across Egypt.',
+      },
+      {
+        title: 'IEEE Victoris 2.0 Data Science — 2nd Place',
+        date: 'Sep 2023',
+        description: 'Groceries price prediction and microscopic image classification with a team of 4.',
+      },
+      {
+        title: 'ECPC Collegiate Programming — 24th Place',
+        date: 'Aug 2023',
+        description: 'Placed 24th out of 250+ teams in the Egyptian Collegiate Programming Contest.',
+      },
+      {
+        title: 'IEEE Victoris 1.0 Micromouse — 1st Place',
+        date: 'Sep 2022',
+      },
+    ],
+    certsTitle: 'Certifications',
+    certs: [
+      {
+        title: 'Deep Learning Specialization',
+        date: 'May 2024',
+        description: 'Andrew Ng · Coursera',
+      },
+      {
+        title: 'Machine Learning Specialization',
+        date: 'March 2024',
+        description: 'Andrew Ng · Coursera',
+      },
+      {
+        title: 'Data Scientist Professional with Python',
+        date: 'May 2024',
+        description: 'DataCamp',
+      },
+    ],
+  },
   contact: {
     title: "Have a project? Let's talk!",
     subtitle: 'Tell me about the problem you want to solve with AI.',
-    name: 'Name',
-    email: 'Email',
-    message: 'Message',
-    send: 'Send message',
+    whatsapp: 'Message on WhatsApp',
+    email: 'Send an email',
   },
   footer: {
     credit: 'Built with care for AI systems that ship.',

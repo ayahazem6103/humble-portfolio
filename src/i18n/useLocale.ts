@@ -7,7 +7,7 @@ import type { Locale, SectionId } from './types'
 
 const dictionaries = { en, ar } as const
 
-export const sectionIds: SectionId[] = ['home', 'about', 'projects', 'contacts']
+export const sectionIds: SectionId[] = ['home', 'about', 'experience', 'projects', 'education', 'contacts']
 
 export function isLocale(value: string | undefined): value is Locale {
   return value === 'en' || value === 'ar'

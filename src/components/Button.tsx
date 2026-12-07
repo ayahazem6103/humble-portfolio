@@ -7,6 +7,8 @@ type ButtonProps = {
   children?: ReactNode
   as?: 'button' | 'a'
   href?: string
+  target?: string
+  rel?: string
 } & ButtonHTMLAttributes<HTMLButtonElement>
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -25,6 +27,8 @@ export function Button({
   type = 'button',
   as = 'button',
   href,
+  target,
+  rel,
   ...props
 }: ButtonProps) {
   const classes = [
@@ -37,7 +41,7 @@ export function Button({
 
   if (as === 'a' && href) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} target={target} rel={rel} className={classes}>
         {children}
       </a>
     )

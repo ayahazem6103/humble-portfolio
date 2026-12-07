@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'ar'
 
-export type SectionId = 'home' | 'about' | 'projects' | 'contacts'
+export type SectionId = 'home' | 'about' | 'experience' | 'projects' | 'education' | 'contacts'
 
 export type ServiceItem = {
   title: string
@@ -21,6 +21,28 @@ export type ProjectItem = {
   githubUrl?: string
   liveUrl?: string
   visual: 'exam' | 'agent' | 'moderation' | 'rag' | 'interior' | 'vision'
+}
+
+export type ExperienceItem = {
+  company: string
+  companyDesc?: string
+  role: string
+  period: string
+  type: string
+  bullets: string[]
+}
+
+export type EducationItem = {
+  degree: string
+  institution: string
+  period: string
+  grade?: string
+}
+
+export type AwardItem = {
+  title: string
+  date: string
+  description?: string
 }
 
 export type ChromeStrings = {
@@ -48,19 +70,29 @@ export type ChromeStrings = {
     services: ServiceItem[]
     stats: StatItem[]
   }
+  experience: {
+    title: string
+    items: ExperienceItem[]
+  }
   projects: {
     title: string
     github: string
     live: string
     items: ProjectItem[]
   }
+  education: {
+    title: string
+    items: EducationItem[]
+    awardsTitle: string
+    awards: AwardItem[]
+    certsTitle: string
+    certs: AwardItem[]
+  }
   contact: {
     title: string
     subtitle: string
-    name: string
+    whatsapp: string
     email: string
-    message: string
-    send: string
   }
   footer: {
     credit: string

@@ -33,16 +33,16 @@ export function Footer() {
       <p className="mt-2 text-sm text-lavender-400">{strings.footer.credit}</p>
 
       <div className="mt-5 flex items-center justify-center gap-3 md:mt-6">
-        <SocialLink href="mailto:" label="Email">
+        <SocialLink href="mailto:aya.hazem6103@gmail.com" label="Email">
           <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
             <path d="M4 6h16v12H4z" />
             <path d="m4 7 8 6 8-6" />
           </svg>
         </SocialLink>
-        <SocialLink href="https://github.com/" label="GitHub">
+        <SocialLink href="https://github.com/ayahazem6103" label="GitHub">
           <img src="/contact-icons/github-light.svg" alt="" className="size-4 opacity-80" />
         </SocialLink>
-        <SocialLink href="https://linkedin.com/" label="LinkedIn">
+        <SocialLink href="https://linkedin.com/in/ayahazem6103" label="LinkedIn">
           <img src="/contact-icons/linkedin-light.svg" alt="" className="size-4 opacity-80" />
         </SocialLink>
       </div>

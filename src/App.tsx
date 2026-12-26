@@ -4,7 +4,7 @@ import { AppRoutes } from './routes'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/humble-portfolio">
       <AppRoutes />
     </BrowserRouter>
   )
